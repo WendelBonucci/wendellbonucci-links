@@ -1,13 +1,20 @@
-import Hero from "./hero/Hero"
-import Links from "./cardsLinks/Links"
-import Codly from "./codly/codly"
+import Hero from "./hero/Hero";
+import Links from "./cardsLinks/Links";
 
 export default function HomeMain() {
     return (
-        <main className="w-full h-full flex flex-col overflow-hidden">
-            <Hero />
-            <Links />
-            <Codly />
-        </main>
-    )
+        <>
+            <header className="site-header">
+                <div className="site-brand">
+                    <span className="brand-mark" aria-hidden="true">WB</span>
+                    Wendell Bonucci
+                </div>
+                <span className="site-index">Perfil pessoal</span>
+            </header>
+            <main>
+                <Hero />
+                <Links />
+            </main>
+        </>
+    );
 }
