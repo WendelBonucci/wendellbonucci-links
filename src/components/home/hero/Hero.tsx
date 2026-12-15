@@ -38,7 +38,16 @@ export default function Hero() {
                 <div className="profile-role">
                     <span className="sr-only">{roles.join(". ")}.</span>
                     <div aria-hidden="true">
-                        {animateText ? <Typewriter options={{ strings: roles, autoStart: true, loop: true, delay: 55, deleteSpeed: 30, pauseFor: 1800 }} /> : <span>Desenvolvedor Full-Stack</span>}
+                        {animateText ? <Typewriter
+                            options={{ loop: true }}
+                            onInit={(typewriter) => {
+                                const animation = typewriter.changeDelay(55).changeDeleteSpeed(30);
+                                roles.forEach((role) => {
+                                    animation.typeString(role).pauseFor(1800).deleteAll();
+                                });
+                                animation.start();
+                            }}
+                        /> : <span>Desenvolvedor Full-Stack</span>}
                     </div>
                 </div>
                 <p className="profile-description">Transformo ideias, dados e processos em soluções digitais. Aqui você encontra meus projetos, conteúdos e os próximos passos da minha jornada.</p>
