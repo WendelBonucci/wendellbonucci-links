@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#243f60"/>
-      <stop offset="1" stop-color="#0c1422"/>
+      <stop stop-color="#2a2a2c"/>
+      <stop offset="1" stop-color="#111112"/>
     </linearGradient>
     <linearGradient id="fg" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#f0f6ff"/>
-      <stop offset="1" stop-color="#8bc5ff"/>
+      <stop stop-color="#f5f5f5"/>
+      <stop offset="1" stop-color="#d9d9dc"/>
     </linearGradient>
   </defs>
-  <rect width="256" height="256" rx="42" fill="url(#bg)"/>
-  <rect x="8" y="8" width="240" height="240" rx="36" fill="none" stroke="#8bc5ff" stroke-opacity=".25"/>
+  <rect width="256" height="256" rx="128" fill="url(#bg)"/>
+  <rect x="8" y="8" width="240" height="240" rx="120" fill="none" stroke="#ffffff" stroke-opacity=".12"/>
   <path d="M27 87h15l15 69 18-51h14l18 51 15-69h15l-22 89H99l-17-49-17 49H49z" fill="url(#fg)"/>
   <path d="M145 87h42c23 0 36 10 36 24 0 10-5 17-14 21 12 4 19 11 19 22 0 15-13 22-38 22h-45zm15 14v24h25c15 0 22-4 22-12s-7-12-22-12zm0 38v23h29c15 0 23-4 23-12s-8-11-23-11z" fill="url(#fg)"/>
 </svg>

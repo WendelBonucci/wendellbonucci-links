@@ -1,32 +1,52 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { FiBriefcase, FiCode, FiDatabase, FiMapPin } from "react-icons/fi";
+import Typewriter from "typewriter-effect";
 
 const skills = [
-    { label: "Desenvolvimento Full-Stack", icon: FiCode },
     { label: "Análise de Dados", icon: FiDatabase },
+    { label: "Full-Stack", icon: FiCode },
     { label: "Administração", icon: FiBriefcase },
 ];
 
+const roles = ["Analista de Dados", "Desenvolvedor Full-Stack", "Administrador Empresarial", "Criador de Software"];
+
 export default function Hero() {
+    const [animateText, setAnimateText] = useState(false);
+
+    useEffect(() => {
+        const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const updatePreference = () => setAnimateText(!media.matches);
+        updatePreference();
+        media.addEventListener("change", updatePreference);
+        return () => media.removeEventListener("change", updatePreference);
+    }, []);
+
     return (
         <section aria-labelledby="profile-name" className="profile-card">
+            <div className="profile-avatar">
+                <Image src="/images/wb.svg" alt="Monograma WB" width={120} height={120} unoptimized priority />
+            </div>
             <div className="profile-copy">
-                <p className="eyebrow profile-kicker">Tecnologia &amp; negócios</p>
                 <h1 id="profile-name" className="profile-name">Wendell Bonucci</h1>
-                <p className="profile-role">Desenvolvimento de software &amp; dados</p>
                 <div className="profile-meta">
                     <span>@srrwende.ll</span>
-                    <span><FiMapPin size={14} aria-hidden="true" /> Fortaleza, CE</span>
+                    <span><FiMapPin size={13} aria-hidden="true" /> Fortaleza, CE</span>
                 </div>
-                <p className="profile-description">Transformo ideias, dados e processos em soluções digitais. Explore meus projetos, acompanhe minha trajetória e conecte-se comigo.</p>
+                <div className="profile-role">
+                    <span className="sr-only">{roles.join(". ")}.</span>
+                    <div aria-hidden="true">
+                        {animateText ? <Typewriter options={{ strings: roles, autoStart: true, loop: true, delay: 55, deleteSpeed: 30, pauseFor: 1800 }} /> : <span>Desenvolvedor Full-Stack</span>}
+                    </div>
+                </div>
+                <p className="profile-description">Transformo ideias, dados e processos em soluções digitais. Aqui você encontra meus projetos, conteúdos e os próximos passos da minha jornada.</p>
                 <ul className="profile-skills" aria-label="Áreas de atuação">
                     {skills.map(({ label, icon: Icon }) => (
                         <li key={label}><Icon size={14} aria-hidden="true" />{label}</li>
                     ))}
                 </ul>
-            </div>
-            <div className="profile-avatar">
-                <Image src="/images/wb.svg" alt="Monograma WB" width={144} height={144} unoptimized priority />
             </div>
         </section>
     );
