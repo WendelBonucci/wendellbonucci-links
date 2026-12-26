@@ -112,3 +112,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     a.link-card:hover, a.link-card:hover .link-arrow { transform: none; }
 }
+
+.profile-avatar { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.profile-avatar img { object-position: center 20%; }
+.founder-badge { display: inline-flex; margin-top: 12px; padding: 5px 12px; border: 1px solid #56d89d40; border-radius: 99px; background: #56d89d0d; color: #84e5b9; font-size: 12px; font-weight: 600; }
+.link-card--axion { --accent: #84e5b9; background: linear-gradient(115deg, #172720, #151617 85%); border-color: #56d89d42; }
+.link-card--axion .link-icon { background: #56d89d12; border-color: #56d89d38; }
+.link-card--axion .link-arrow { color: var(--accent); }
+a.link-card--axion:hover { border-color: #56d89d91; }
