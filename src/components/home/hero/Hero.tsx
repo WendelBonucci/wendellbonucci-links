@@ -27,7 +27,7 @@ export default function Hero() {
     return (
         <section aria-labelledby="profile-name" className="profile-card">
             <div className="profile-avatar">
-                <Image src="/images/wendell.jpeg" alt="Wendell Bonucci" width={120} height={120} preload />
+                <Image src="/images/wendellbonucci.jpg" alt="Wendell Bonucci" width={120} height={120} preload />
             </div>
             <div className="profile-copy">
                 <h1 id="profile-name" className="profile-name">Wendell Bonucci</h1>
