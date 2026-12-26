@@ -27,10 +27,11 @@ export default function Hero() {
     return (
         <section aria-labelledby="profile-name" className="profile-card">
             <div className="profile-avatar">
-                <Image src="/images/wb.svg" alt="Monograma WB" width={120} height={120} unoptimized priority />
+                <Image src="/images/wendell.jpeg" alt="Wendell Bonucci" width={120} height={120} preload />
             </div>
             <div className="profile-copy">
                 <h1 id="profile-name" className="profile-name">Wendell Bonucci</h1>
+                <span className="founder-badge">Fundador do Axion Finance</span>
                 <div className="profile-meta">
                     <span>@srrwende.ll</span>
                     <span><FiMapPin size={13} aria-hidden="true" /> Fortaleza, CE</span>
